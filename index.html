@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anubrata Bhattacharyya — Full-Stack & AI Developer</title>
+<meta name="description" content="Portfolio of Anubrata Bhattacharyya, a Computer Science undergraduate at VIT-AP building full-stack and AI products: WeatherRoute, StudyBud, VidyaRoute, Aarogya Sandesh, iTantra and a Keplerian Space Flight Simulator.">
+<meta name="author" content="Anubrata Bhattacharyya">
+<meta name="theme-color" content="#07080d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anubrata Bhattacharyya — Full-Stack & AI Developer">
+<meta property="og:description" content="Full-stack builder from VIT-AP. Weather-aware routing, real-time study rooms, rural healthcare comms, and speech-over-low-bitrate radio for Smart India Hackathon 2026.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Anubrata Bhattacharyya",
+  "jobTitle": "Full-Stack & AI Developer",
+  "email": "mailto:anubratabhattacharyya81@gmail.com",
+  "telephone": "+918977039397",
+  "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "addressCountry": "IN" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Vellore Institute of Technology, Andhra Pradesh" },
+  "sameAs": [
+    "https://github.com/anubrr21",
+    "https://www.linkedin.com/in/anubrata-bhattacharyya-457291263/"
+  ]
+}
+</script>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-inner">
+    <div class="boot-line"><span>SIGNAL</span><b id="bootPct">000</b><span>%</span></div>
+    <div class="boot-bar"><i id="bootBar"></i></div>
+    <div class="boot-log" id="bootLog"></div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Anubrata Bhattacharyya, back to top">
+    <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><ellipse cx="32" cy="32" rx="28" ry="11" fill="none" stroke="currentColor" stroke-width="2.5" transform="rotate(-28 32 32)"/><circle cx="53" cy="21" r="4" fill="var(--ember)"/><text x="32" y="41" text-anchor="middle" font-family="Bricolage Grotesque, Arial Black, sans-serif" font-weight="800" font-size="25" fill="currentColor">AB</text></svg>
+    <span class="brand-text">anubrata<em>.dev</em></span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Primary">
+    <a href="#about" data-nav="about"><i>01</i>Who</a>
+    <a href="#missions" data-nav="missions"><i>02</i>Missions</a>
+    <a href="#stack" data-nav="stack"><i>03</i>Stack</a>
+    <a href="#journey" data-nav="journey"><i>04</i>Trajectory</a>
+    <a href="#github" data-nav="github"><i>05</i>Signal log</a>
+    <a href="#contact" data-nav="contact"><i>06</i>Contact</a>
+  </nav>
+  <div class="nav-tools">
+    <span class="clock" title="Hyderabad, India"><i class="dot"></i><b id="clock">--:--:--</b><small>IST</small></span>
+    <button class="kbd-btn" id="paletteBtn" type="button" aria-label="Open command palette"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+    <button class="burger" id="burger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" id="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="hero-vignette" aria-hidden="true"></div>
+
+  <div class="hero-top wrap">
+    <div class="tag"><i class="ping"></i>Open to collaborations &amp; opportunities</div>
+    <div class="hero-coords mono"><span>17.3850°N</span><span>78.4867°E</span><span>HYDERABAD</span></div>
+  </div>
+
+  <div class="hero-main wrap">
+    <div class="hero-intro">
+      <span class="hero-photo"><img src="assets/anubrata.png" alt="Portrait of Anubrata Bhattacharyya" width="180" height="180"></span>
+      <p class="hero-kicker mono">// hello, world — I'm</p>
+    </div>
+    <h1 class="hero-title" aria-label="Anubrata Bhattacharyya">
+      <span class="ln" data-split>ANUBRATA</span>
+      <span class="ln ln2" data-split>BHATTACHARYYA</span>
+    </h1>
+    <div class="hero-sub">
+      <p class="role">
+        <span class="role-static">I build</span>
+        <span class="role-swap" id="roleSwap"><em>full-stack products</em></span>
+      </p>
+      <p class="hero-blurb">Computer Science undergrad at VIT-AP turning ideas into shipped software — weather-aware routes, real-time study rooms, rural healthcare comms and speech over low-bitrate radio.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#missions" data-magnetic><span>Explore missions</span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-ghost" href="assets/ANUBRATA_BHATTACHARYYA_Resume.pdf" download data-magnetic><span>Download resume</span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-link" href="#contact" data-magnetic><span>Say hello</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom wrap">
+    <div class="telemetry">
+      <div><small>CGPA</small><b>9.09<span>/10</span></b></div>
+      <div><small>BATCH</small><b>2028</b></div>
+      <div><small>ORBITING</small><b data-orbit-count>0</b></div>
+      <div><small>SIH</small><b>’25 · ’26</b></div>
+    </div>
+    <p class="hint mono"><i></i>Click or tap the sky to launch a satellite.<span class="desk"> Move your cursor to bend gravity.</span></p>
+    <a class="scroll-cue" href="#about" aria-label="Scroll to about"><span></span></a>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>React.js</span><span>Node.js</span><span>Express.js</span><span>Django</span><span>MongoDB</span><span>Python</span><span>Java</span><span>C++</span><span>Kotlin</span><span>Tailwind CSS</span><span>REST APIs</span><span>Gemini API</span>
+    <span>React.js</span><span>Node.js</span><span>Express.js</span><span>Django</span><span>MongoDB</span><span>Python</span><span>Java</span><span>C++</span><span>Kotlin</span><span>Tailwind CSS</span><span>REST APIs</span><span>Gemini API</span>
+  </div>
+</div>
+
+<section class="section about paper" id="about">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow mono">01 — WHO</p>
+      <h2>A builder who likes <em>the whole stack</em>, from pixel to packet.</h2>
+    </header>
+
+    <div class="about-grid">
+      <div class="about-copy" data-reveal>
+        <p class="lead">I’m Anubrata, a pre-final-year Computer Science undergraduate at <strong>Vellore Institute of Technology, Andhra Pradesh</strong> with a drive to build full-stack applications that solve real-world problems.</p>
+        <p>I enjoy taking an idea from concept to deployment — designing clean interfaces, architecting scalable backends, and integrating AI where it actually matters. My work spans AI travel planning, real-time collaboration, education and career guidance, healthcare communication and offline-first radio tech.</p>
+        <p>Beyond shipping projects, I keep my fundamentals sharp with Data Structures &amp; Algorithms, DBMS, Operating Systems, Design &amp; Analysis of Algorithms and Computer Organization — and I’m always eager to connect, collaborate and build impactful solutions.</p>
+
+        <ul class="facts">
+          <li><small>Based in</small><b>Hyderabad, Telangana, India</b></li>
+          <li><small>Studying</small><b>B.Tech Computer Science · VIT-AP · 2024–2028</b></li>
+          <li><small>Speaks</small><b>English · Hindi · Bengali</b></li>
+          <li><small>Focus</small><b>Full-stack · API integration · responsive UI/UX · DSA · DBMS</b></li>
+        </ul>
+      </div>
+
+      <aside class="id-wrap" data-reveal>
+        <article class="id-card" id="idCard">
+          <div class="id-glare"></div>
+          <header class="id-top"><span class="mono">CREW MANIFEST</span><span class="mono">#AB-2028</span></header>
+          <div class="id-emblem">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="100" cy="100" r="14" fill="var(--ember)"/>
+                            <ellipse cx="100" cy="100" rx="88" ry="36" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 6" transform="rotate(-24 100 100)"/>
+              <ellipse cx="100" cy="100" rx="64" ry="24" fill="none" stroke="var(--ink)" stroke-width="1.5" transform="rotate(38 100 100)"/>
+              <circle r="6" fill="var(--ink)"><animateMotion dur="9s" repeatCount="indefinite" path="M188 100 A88 36 0 1 1 12 100 A88 36 0 1 1 188 100" rotate="auto"/></circle>
+              <text x="100" y="118" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="52" fill="var(--ink)" opacity=".92">AB</text>
+            </svg>
+          </div>
+          <h3>Anubrata<br>Bhattacharyya</h3>
+          <p class="id-role">Full-Stack &amp; AI Developer</p>
+          <dl class="id-grid">
+            <div><dt>Base</dt><dd>Hyderabad</dd></div>
+            <div><dt>Institute</dt><dd>VIT-AP</dd></div>
+            <div><dt>CGPA</dt><dd>9.09 / 10</dd></div>
+            <div><dt>Class of</dt><dd>2028</dd></div>
+          </dl>
+          <div class="id-bar" aria-hidden="true"></div>
+        </article>
+      </aside>
+    </div>
+
+    <div class="stats" data-reveal>
+      <div class="stat"><b data-count="9.09" data-dec="2">0</b><span>CGPA at VIT-AP</span></div>
+      <div class="stat"><b data-count="6">0</b><span>flagship builds</span></div>
+      <div class="stat"><b data-count="17" data-repo-count>0</b><span>public GitHub repos</span></div>
+      <div class="stat"><b data-count="2">0</b><span>Smart India Hackathons</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section missions" id="missions">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow mono">02 — MISSIONS</p>
+      <h2>Things I’ve <em>launched</em> &amp; things still <em>in orbit</em>.</h2>
+      <p class="sec-sub">Every project below is real code in a real repo. The first three are on the launch pad right now.</p>
+    </header>
+
+    <div class="orbit-label" data-reveal><i class="led"></i><span class="mono">IN ORBIT — CURRENTLY BUILDING</span><em></em></div>
+
+    <div class="console">
+      <article class="unit unit-aarogya" data-reveal>
+        <header class="unit-head">
+          <span class="chip live"><i class="led"></i>Live build</span>
+          <span class="chip mono" data-pushed="aarogyasandesh">active</span>
+        </header>
+        <div class="unit-visual" aria-hidden="true">
+          <svg viewBox="0 0 400 140" preserveAspectRatio="none">
+            <g class="ecg-run">
+              <path d="M0 70 H60 L72 70 L82 30 L94 112 L106 58 L116 70 H190 L202 70 L212 30 L224 112 L236 58 L246 70 H320 L332 70 L342 30 L354 112 L366 58 L376 70 H450 L462 70 L472 30 L484 112 L496 58 L506 70 H530" fill="none" stroke="var(--ember)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <div class="roles"><span>Staff</span><span>Doctor</span><span>Family</span><span>Insurer</span></div>
+        </div>
+        <h3>Aarogya Sandesh <small>आरोग्य संदेश</small></h3>
+        <p class="unit-tag">Healthcare communication platform</p>
+        <p>A scalable digital-health platform designed to bridge the communication gap between rural healthcare workers and patients — with a real-time notification system, an engagement dashboard and a low-bandwidth-first design for remote regions.</p>
+        <ul class="ticks">
+          <li>Role-based portals for hospital staff, doctors, patient families and insurers</li>
+          <li><b>SandeshGPT</b> — an in-app AI assistant that knows where everything lives</li>
+          <li>Bilingual UI (English / हिन्दी) via i18next</li>
+          <li>Push notifications through Firebase Cloud Messaging</li>
+          <li>AI bill-anomaly checker against CGHS benchmark rates</li>
+          <li>QR visiting passes, OTP-based family consent, PDF billing</li>
+          <li>Insurance policies &amp; claims, plus a searchable national hospital directory</li>
+          <li>Hospital command-center view and vitals tracking</li>
+        </ul>
+        <div class="chips"><span>React 18</span><span>Vite</span><span>Tailwind</span><span>Framer Motion</span><span>Node.js</span><span>Express</span><span>Firebase</span><span>Vertex AI</span><span>i18next</span></div>
+        <div class="links"><a href="https://github.com/anubrr21/aarogyasandesh" target="_blank" rel="noopener" data-magnetic>Source on GitHub ↗</a></div>
+      </article>
+
+      <article class="unit unit-itantra" data-reveal>
+        <header class="unit-head">
+          <span class="chip live"><i class="led"></i>Live build</span>
+          <span class="chip mono">SIH 2026 · PS 26173</span>
+        </header>
+        <div class="unit-visual wave-visual" aria-hidden="true">
+          <div class="wv-a"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="wv-link"><span>नमस्ते</span><span>help</span><span>আমি</span><span>SOS</span></div>
+          <div class="wv-b"><svg viewBox="0 0 40 60" width="34" height="52"><rect x="4" y="2" width="32" height="56" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 22 q6 -6 12 0 M11 29 q9 -9 18 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+        </div>
+        <h3>iTantra <small>ISRO · Dept. of Space</small></h3>
+        <p class="unit-tag">Indian multilingual TTS &amp; STT aided neural transceiver</p>
+        <p>An Android “digital walkie-talkie” for alert and distress scenarios where bandwidth is too scarce for real audio. Speech is transcribed on the phone, only the <em>text</em> crosses the WiFi Direct / Bluetooth link, and the receiving phone speaks it aloud — targeting 10 Indian languages.</p>
+        <ul class="phases">
+          <li class="done"><b>P0</b>Scaffold &amp; architecture</li>
+          <li class="done"><b>P1</b>WiFi Direct + Bluetooth transport, push-to-talk intercom</li>
+          <li class="done"><b>P2</b>WebRTC VAD + Vosk STT + system TTS pipeline</li>
+          <li class="done"><b>P3a</b>Benchmark: AI4Bharat IndicConformer vs Vosk on Hindi</li>
+          <li class="done"><b>P3b</b>Pure-ONNX export, int8-quantized, ran on a low-end phone</li>
+          <li class="next"><b>Next</b>Two-phone pairing, TTS, multilingual expansion, efficiency tuning</li>
+        </ul>
+        <p class="note mono">Early Hindi benchmark (3 utterances): IndicConformer 0.0% WER vs Vosk 23.1% — small sample, treated as a directional signal.</p>
+        <div class="chips"><span>Kotlin</span><span>Android</span><span>WiFi Direct</span><span>Bluetooth</span><span>ONNX Runtime</span><span>Vosk</span><span>WebRTC VAD</span><span>Python</span></div>
+        <div class="links"><a href="https://github.com/anubrr21/ITantra" target="_blank" rel="noopener" data-magnetic>Source on GitHub ↗</a></div>
+      </article>
+
+      <article class="unit unit-sim" data-reveal>
+        <div class="sim-copy">
+          <header class="unit-head">
+            <span class="chip live"><i class="led"></i>Live build</span>
+            <span class="chip mono">Physics engine &amp; visualization</span>
+          </header>
+          <h3>Space Flight Simulator</h3>
+          <p class="unit-tag">3D orbital mechanics, made explorable</p>
+          <p>A 3D orbital mechanics simulator that models spacecraft trajectories and gravitational interactions. I’m implementing the physics with Keplerian mechanics and building an interactive UI for adjusting parameters in real time — an educational tool that makes astrodynamics concepts visible to students.</p>
+          <ul class="ticks two">
+            <li>Keplerian orbit calculations</li>
+            <li>Gravitational interactions</li>
+            <li>Real-time parameter controls</li>
+            <li>Built for teaching, not just plotting</li>
+          </ul>
+          <div class="chips"><span>Orbital mechanics</span><span>3D visualization</span><span>Interactive UI</span><span>Physics</span></div>
+          <p class="note mono">The sky in the hero is a tiny 2D taste of the same idea — fire a satellite and watch the ellipse.</p>
+        </div>
+        <div class="sim-visual" aria-hidden="true">
+          <svg viewBox="0 0 420 300">
+            <defs><radialGradient id="sun"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="var(--lime)"/><stop offset="1" stop-color="var(--lime)" stop-opacity="0"/></radialGradient></defs>
+            <g transform="rotate(-18 210 150)">
+              <ellipse cx="240" cy="150" rx="180" ry="90" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 7"/>
+              <ellipse cx="220" cy="150" rx="120" ry="60" fill="none" stroke="currentColor" stroke-opacity=".2"/>
+              <circle cx="120" cy="150" r="20" fill="url(#sun)"/>
+              <circle cx="120" cy="150" r="7" fill="var(--lime)"/>
+              <g><circle r="6" fill="var(--ember)"/><animateMotion dur="10s" repeatCount="indefinite" path="M420 150 A180 90 0 1 1 60 150 A180 90 0 1 1 420 150" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></g>
+              <g><circle r="4" fill="var(--ice)"/><animateMotion dur="6s" repeatCount="indefinite" path="M340 150 A120 60 0 1 1 100 150 A120 60 0 1 1 340 150"/></g>
+            </g>
+            <text x="20" y="34" font-family="JetBrains Mono, monospace" font-size="12" fill="currentColor" opacity=".8">T² ∝ a³</text>
+            <text x="20" y="54" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" opacity=".55">periapsis · apoapsis · ecliptic</text>
+          </svg>
+        </div>
+      </article>
+    </div>
+
+    <div class="orbit-label landed" data-reveal><i class="led off"></i><span class="mono">LANDED — SHIPPED &amp; DEPLOYED</span><em></em></div>
+
+    <div class="stack-cards" id="stackCards">
+
+      <article class="mission" style="--i:0;--bg:#0b1826;--fg:#e8f3fb;--mute:#8fa9bd;--a:#5ee7ff;--panel:#0f2b44">
+        <div class="mission-body">
+          <p class="m-num" aria-hidden="true">01</p>
+          <p class="m-meta mono">AI travel assistant · 2026</p>
+          <h3>WeatherRoute</h3>
+          <p class="m-lead">Plan the road, not just the route. WeatherRoute reads the sky along every kilometre of your trip and tells you when to leave, which way to go, and what to expect.</p>
+          <ul class="ticks two">
+            <li>Real-time weather &amp; 5-day forecast, plus air quality</li>
+            <li>Road routes on interactive maps with weather checkpoints</li>
+            <li>Weather-risk analysis and alternative-route comparison</li>
+            <li>Road, train &amp; flight transport comparison (IRCTC via RapidAPI)</li>
+            <li>Voice-enabled <b>WISE</b> chatbot powered by Google Gemini</li>
+            <li>Dashboard analytics, route history and favourites</li>
+            <li>Smart weather alerts and route warnings</li>
+            <li>JWT authentication with protected routes</li>
+          </ul>
+          <div class="chips"><span>React.js</span><span>Vite</span><span>Tailwind CSS</span><span>Context API</span><span>Node.js</span><span>Express</span><span>MongoDB Atlas</span><span>Mongoose</span><span>OpenWeather</span><span>Mapbox</span><span>Gemini</span></div>
+          <div class="links"><a href="https://github.com/anubrr21/weatherRoute" target="_blank" rel="noopener" data-magnetic>Source on GitHub ↗</a></div>
+        </div>
+        <div class="mission-visual" aria-hidden="true">
+          <svg viewBox="0 0 420 340">
+            <defs><linearGradient id="rt" x1="0" x2="1"><stop offset="0" stop-color="var(--a)"/><stop offset="1" stop-color="#ffd23d"/></linearGradient></defs>
+            <g stroke="var(--a)" stroke-opacity=".12"><path d="M0 60H420M0 130H420M0 200H420M0 270H420M70 0V340M150 0V340M230 0V340M310 0V340M390 0V340"/></g>
+            <path class="route-alt" d="M40 270 C120 300 200 250 250 230 S360 150 380 70" fill="none" stroke="var(--a)" stroke-opacity=".35" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>
+            <path id="routeMain" class="route-main" pathLength="1" d="M40 270 C100 180 160 210 210 160 S330 120 380 70" fill="none" stroke="url(#rt)" stroke-width="5" stroke-linecap="round"/>
+            <g class="cp cp1"><circle cx="40" cy="270" r="9" fill="var(--a)"/><text x="54" y="292" class="svg-t">START</text></g>
+            <g class="cp cp2"><circle cx="128" cy="200" r="15" fill="#0f2b44" stroke="#ffd23d" stroke-width="2"/><text x="128" y="205" text-anchor="middle" class="svg-i">☀</text><text x="108" y="232" class="svg-t">CLEAR</text></g>
+            <g class="cp cp3"><circle cx="250" cy="150" r="15" fill="#0f2b44" stroke="#8fd3ff" stroke-width="2"/><text x="250" y="156" text-anchor="middle" class="svg-i">☂</text><text x="228" y="126" class="svg-t">RAIN RISK</text></g>
+            <g class="cp cp4"><circle cx="380" cy="70" r="9" fill="#ffd23d"/><text x="330" y="52" class="svg-t">ARRIVE</text></g>
+            <circle r="7" fill="#fff"><animateMotion dur="6s" repeatCount="indefinite" path="M40 270 C100 180 160 210 210 160 S330 120 380 70"/></circle>
+          </svg>
+          <div class="wise"><i></i><i></i><i></i><i></i><i></i><span>WISE is listening…</span></div>
+        </div>
+      </article>
+
+      <article class="mission" style="--i:1;--bg:#efe9dc;--fg:#14130f;--mute:#6b675c;--a:#6a3df0;--panel:#dcd3f7">
+        <div class="mission-body">
+          <p class="m-num" aria-hidden="true">02</p>
+          <p class="m-meta mono">Real-time learning platform · 2026 · live</p>
+          <h3>StudyBud</h3>
+          <p class="m-lead">Study groups meet instant messaging. Rooms for every topic, private chats over WebSockets, and a social layer that helps you find your next study partner.</p>
+          <ul class="ticks two">
+            <li>Topic-based study rooms with pinned messages, threaded replies and likes</li>
+            <li>1-on-1 chats: typing indicators, online status, reactions, delete-for-everyone</li>
+            <li>File and image sharing up to 10 MB</li>
+            <li>30+ chat themes and a dark UI</li>
+            <li>Follow system, mutual followers and suggested users</li>
+            <li>Real-time notifications with type and date filters</li>
+            <li>Email-verified signup and customizable profiles</li>
+            <li>Fully responsive with long-press actions on mobile</li>
+          </ul>
+          <div class="chips"><span>Django 5</span><span>Django Channels</span><span>WebSockets</span><span>Redis</span><span>PostgreSQL</span><span>JavaScript</span><span>HTML/CSS</span></div>
+          <div class="links">
+            <a href="https://studybud-kxsv.onrender.com" target="_blank" rel="noopener" data-magnetic class="solid">Live demo ↗</a>
+            <a href="https://github.com/anubrr21/Studybud" target="_blank" rel="noopener" data-magnetic>Source on GitHub ↗</a>
+          </div>
+        </div>
+        <div class="mission-visual" aria-hidden="true">
+          <div class="chat">
+            <div class="bub in"><b>room · #dsa-revision</b>Anyone up for graph problems tonight?</div>
+            <div class="bub out">Count me in — sharing my notes now<span class="react">🔥 3</span></div>
+            <div class="bub in pinned"><em>📌 pinned</em>Session at 9 PM, bring BFS &amp; DFS doubts</div>
+            <div class="typing"><i></i><i></i><i></i></div>
+          </div>
+          <div class="online"><span></span><span></span><span></span><span></span><em>+ study partners online</em></div>
+        </div>
+      </article>
+
+      <article class="mission" style="--i:2;--bg:#ff6a3d;--fg:#160a05;--mute:#5a2a17;--a:#160a05;--panel:#ff8a63">
+        <div class="mission-body">
+          <p class="m-num" aria-hidden="true">03</p>
+          <p class="m-meta mono">Smart India Hackathon 2025</p>
+          <h3>VidyaRoute</h3>
+          <p class="m-lead">An education and career counselling platform built for SIH 2025 — helping students discover aptitude-matched career paths, colleges and vocational routes.</p>
+          <ul class="ticks two">
+            <li>Aptitude assessment to kick-start guidance</li>
+            <li>Career-path explorer and a timeline view</li>
+            <li>College directory powered by a structured dataset</li>
+            <li>Vocational training pathways</li>
+            <li>User registration, login and personal dashboard</li>
+            <li>Evolved from a static prototype into a full-stack build</li>
+          </ul>
+          <p class="m-role">My role: solution design, frontend development and backend integration — under competitive hackathon deadlines, with a team.</p>
+          <div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Node.js</span><span>REST APIs</span><span>GitHub Actions</span></div>
+          <div class="links">
+            <a href="https://github.com/anubrr21/vidyaroute25" target="_blank" rel="noopener" data-magnetic>Prototype repo ↗</a>
+            <a href="https://github.com/anubrr21/vidyaroute_fullstack" target="_blank" rel="noopener" data-magnetic>Full-stack repo ↗</a>
+          </div>
+        </div>
+        <div class="mission-visual" aria-hidden="true">
+          <svg viewBox="0 0 420 340">
+            <g class="vr-lines" stroke="#160a05" stroke-width="2.5" fill="none" stroke-linecap="round">
+              <path d="M60 170 L150 90 L260 120 L350 60"/>
+              <path d="M60 170 L150 250 L270 230 L350 290"/>
+              <path d="M150 90 L150 250"/>
+              <path d="M260 120 L270 230"/>
+            </g>
+            <g class="vr-nodes" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+              <g class="n n0"><circle cx="60" cy="170" r="24" fill="#160a05"/><text x="60" y="174" text-anchor="middle" fill="#ff6a3d">YOU</text></g>
+              <g class="n n1"><circle cx="150" cy="90" r="19" fill="#efe9dc" stroke="#160a05" stroke-width="2.5"/><text x="150" y="70" text-anchor="middle" fill="#160a05">TEST</text></g>
+              <g class="n n2"><circle cx="150" cy="250" r="19" fill="#efe9dc" stroke="#160a05" stroke-width="2.5"/><text x="150" y="282" text-anchor="middle" fill="#160a05">VOC.</text></g>
+              <g class="n n3"><circle cx="260" cy="120" r="19" fill="#efe9dc" stroke="#160a05" stroke-width="2.5"/><text x="260" y="100" text-anchor="middle" fill="#160a05">PATHS</text></g>
+              <g class="n n4"><circle cx="270" cy="230" r="19" fill="#efe9dc" stroke="#160a05" stroke-width="2.5"/><text x="270" y="262" text-anchor="middle" fill="#160a05">COLLEGES</text></g>
+              <g class="n n5"><circle cx="350" cy="60" r="24" fill="#160a05"/><text x="350" y="64" text-anchor="middle" fill="#ff6a3d">GOAL</text></g>
+              <g class="n n6"><circle cx="350" cy="290" r="19" fill="#efe9dc" stroke="#160a05" stroke-width="2.5"/><text x="350" y="322" text-anchor="middle" fill="#160a05">TIMELINE</text></g>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section stack" id="stack">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow mono">03 — STACK</p>
+      <h2>The <em>periodic table</em> of things I build with.</h2>
+      <p class="sec-sub">Filter by discipline, then hover or tap any element to see where I’ve actually used it.</p>
+    </header>
+
+    <div class="pt-filters" id="ptFilters" role="tablist" aria-label="Filter technologies" data-reveal></div>
+
+    <div class="pt-layout" data-reveal>
+      <div class="pt-grid" id="ptGrid"></div>
+      <aside class="pt-detail" id="ptDetail" aria-live="polite">
+        <p class="mono pt-cat" id="ptCat">Select an element</p>
+        <div class="pt-big" id="ptBig">?</div>
+        <h3 id="ptName">Hover a tile</h3>
+        <p id="ptNote">Each tile is a technology from my resume or repos. Hover or tap one to see how I’ve used it.</p>
+      </aside>
+    </div>
+
+    <div class="cs-core" data-reveal>
+      <h3 class="mono">Core CS &amp; coursework</h3>
+      <div class="cs-marquee" aria-hidden="true">
+        <div class="cs-track">
+          <span>Data Structures &amp; Algorithms</span><span>Design &amp; Analysis of Algorithms</span><span>DBMS</span><span>Operating Systems</span><span>Software Engineering</span><span>Computer Organization &amp; Architecture</span><span>Applied Statistics</span><span>Digital Image Processing</span><span>Discrete Mathematical Structures</span><span>Differential &amp; Integral Calculus</span><span>Differential Equations</span>
+          <span>Data Structures &amp; Algorithms</span><span>Design &amp; Analysis of Algorithms</span><span>DBMS</span><span>Operating Systems</span><span>Software Engineering</span><span>Computer Organization &amp; Architecture</span><span>Applied Statistics</span><span>Digital Image Processing</span><span>Discrete Mathematical Structures</span><span>Differential &amp; Integral Calculus</span><span>Differential Equations</span>
+        </div>
+      </div>
+      <ul class="sr-only">
+        <li>Data Structures and Algorithms</li><li>Design and Analysis of Algorithms</li><li>Database Management Systems</li><li>Operating Systems</li><li>Software Engineering</li><li>Computer Organization and Architecture</li><li>Applied Statistics</li><li>Digital Image Processing</li><li>Discrete Mathematical Structures</li><li>Differential and Integral Calculus</li><li>Differential Equations</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section journey paper" id="journey">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow mono">04 — TRAJECTORY</p>
+      <h2>Two tracks, one flight path: <em>classroom</em> and <em>commit history</em>.</h2>
+      <div class="legend"><span class="lg-a"><i></i>Academics</span><span class="lg-b"><i></i>Builds &amp; hackathons</span></div>
+    </header>
+
+    <ol class="tl" id="tl">
+      <li class="tl-item acad" data-reveal>
+        <time>Apr 2014 — Jun 2022</time>
+        <h3>Tribeni Tissues Vidyapith</h3>
+        <p class="where">Kolkata · ICSE, Class 10</p>
+        <p class="score"><b>97.8%</b></p>
+      </li>
+      <li class="tl-item acad" data-reveal>
+        <time>Aug 2022 — Jun 2024</time>
+        <h3>Sri Aurobindo International School</h3>
+        <p class="where">Vidyanagar, Hyderabad · Class 12 — Mathematics &amp; Computer Science</p>
+        <p class="score"><b>95%</b></p>
+      </li>
+      <li class="tl-item acad" data-reveal>
+        <time>Aug 2024 — Aug 2028 (expected)</time>
+        <h3>B.Tech, Computer Science</h3>
+        <p class="where">Vellore Institute of Technology, Andhra Pradesh · Amaravati</p>
+        <p class="score"><b>9.09</b> / 10 CGPA</p>
+      </li>
+      <li class="tl-item build" data-reveal>
+        <time>Jun — Jul 2025</time>
+        <h3>First commits</h3>
+        <p class="where">Amazon.in clone, Rock-Paper-Scissors, Tic-Tac-Toe, a webpage clone and WealthPlus (HTML · CSS · JS) — the foundations.</p>
+      </li>
+      <li class="tl-item build" data-reveal>
+        <time>Sep — Oct 2025</time>
+        <h3>VidyaRoute · SIH 2025</h3>
+        <p class="where">Education &amp; career counselling platform. Solution design, frontend and backend integration under hackathon deadlines.</p>
+      </li>
+      <li class="tl-item build" data-reveal>
+        <time>Feb 2026</time>
+        <h3>StudyBud goes real-time</h3>
+        <p class="where">Django + Channels + Redis chat platform, deployed live on Render.</p>
+      </li>
+      <li class="tl-item build" data-reveal>
+        <time>Jun 2026</time>
+        <h3>WeatherRoute</h3>
+        <p class="where">AI-powered travel assistant with weather checkpoints, alternative routes and the WISE voice chatbot.</p>
+      </li>
+      <li class="tl-item build" data-reveal>
+        <time>Aug 2026 — now</time>
+        <h3>Aarogya Sandesh</h3>
+        <p class="where">Healthcare communication platform for rural health workers and patients — still shipping features.</p>
+      </li>
+      <li class="tl-item build now" data-reveal>
+        <time>Sep 2026 — now</time>
+        <h3>iTantra · SIH 2026</h3>
+        <p class="where">Speech-to-text-over-radio for ISRO / Dept. of Space, running on real low-end Android hardware. Plus the Space Flight Simulator.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section github" id="github">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow mono">05 — SIGNAL LOG</p>
+      <h2>Live from <em>github.com/anubrr21</em>.</h2>
+      <p class="sec-sub" id="ghSummary">Pulling the latest repositories…</p>
+    </header>
+
+    <div class="gh-bar" id="ghLang" data-reveal aria-hidden="true"></div>
+    <div class="gh-legend" id="ghLegend" data-reveal></div>
+
+    <div class="gh-grid" id="ghGrid" data-reveal></div>
+
+    <div class="gh-graph" data-reveal>
+      <img src="https://ghchart.rshah.org/ff6a3d/anubrr21" alt="GitHub contribution graph for anubrr21" loading="lazy" onerror="this.parentElement.hidden=true">
+    </div>
+
+    <p class="gh-cta" data-reveal><a class="btn btn-ghost" href="https://github.com/anubrr21?tab=repositories" target="_blank" rel="noopener" data-magnetic><span>All repositories ↗</span></a></p>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <header class="sec-head big" data-reveal>
+      <p class="eyebrow mono">06 — OPEN A CHANNEL</p>
+      <h2>Let’s build something <em>awesome</em> together.</h2>
+      <p class="sec-sub">Internship, collaboration, a hackathon team or just a hello — pick a channel. I read everything.</p>
+    </header>
+
+    <div class="contact-grid">
+      <div class="channels" data-reveal>
+        <div class="chan">
+          <small class="mono">Email</small>
+          <a class="chan-main" href="mailto:anubratabhattacharyya81@gmail.com">anubratabhattacharyya81@gmail.com</a>
+          <button type="button" class="copy" data-copy="anubratabhattacharyya81@gmail.com">Copy</button>
+        </div>
+        <div class="chan">
+          <small class="mono">Phone / WhatsApp</small>
+          <a class="chan-main" href="tel:+918977039397">+91 89770 39397</a>
+          <a class="copy" href="https://wa.me/918977039397?text=Hi%20Anubrata%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <div class="chan">
+          <small class="mono">LinkedIn</small>
+          <a class="chan-main" href="https://www.linkedin.com/in/anubrata-bhattacharyya-457291263/" target="_blank" rel="noopener">in/anubrata-bhattacharyya</a>
+          <a class="copy" href="https://www.linkedin.com/in/anubrata-bhattacharyya-457291263/" target="_blank" rel="noopener">Open ↗</a>
+        </div>
+        <div class="chan">
+          <small class="mono">GitHub</small>
+          <a class="chan-main" href="https://github.com/anubrr21" target="_blank" rel="noopener">@anubrr21</a>
+          <a class="copy" href="https://github.com/anubrr21" target="_blank" rel="noopener">Open ↗</a>
+        </div>
+        <div class="chan">
+          <small class="mono">Base station</small>
+          <span class="chan-main">Hyderabad, Telangana, India</span>
+          <span class="copy static"><span id="clock2">--:--</span> IST</span>
+        </div>
+        <a class="btn btn-primary resume-btn" href="assets/ANUBRATA_BHATTACHARYYA_Resume.pdf" download data-magnetic><span>Download resume (PDF)</span></a>
+      </div>
+
+      <form class="form" id="contactForm" novalidate data-reveal>
+        <h3>Send a transmission</h3>
+        <div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required placeholder="Ada Lovelace"></div>
+        <div class="field"><label for="fEmail">Your email</label><input id="fEmail" name="email" type="email" autocomplete="email" required placeholder="ada@example.com"></div>
+        <div class="field">
+          <label>What’s this about?</label>
+          <div class="pills" id="fTopic" role="radiogroup" aria-label="Topic">
+            <button type="button" role="radio" aria-checked="true" data-v="Internship / opportunity" class="on">Internship</button>
+            <button type="button" role="radio" aria-checked="false" data-v="Collaboration">Collab</button>
+            <button type="button" role="radio" aria-checked="false" data-v="Project / freelance">Project</button>
+            <button type="button" role="radio" aria-checked="false" data-v="Just saying hi">Hello</button>
+          </div>
+        </div>
+        <div class="field"><label for="fMsg">Message</label><textarea id="fMsg" name="message" rows="5" required placeholder="Tell me what you’re building…"></textarea></div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="sendBtn" data-magnetic><span>Transmit message</span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12l16-8-6 16-3-7-7-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <button class="btn btn-ghost" type="button" id="waBtn"><span>Send on WhatsApp</span></button>
+        </div>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="foot-big">Anubrata<br>Bhattacharyya</p>
+      <p class="mono">© <span id="year">2026</span> · Full-Stack &amp; AI Developer · Hyderabad</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="https://github.com/anubrr21" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/anubrata-bhattacharyya-457291263/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:anubratabhattacharyya81@gmail.com">Email</a>
+      <a href="tel:+918977039397">Call</a>
+      <a href="#top" id="toTop">↑ Back to orbit</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="palette" id="palette" hidden>
+  <div class="palette-backdrop" data-close></div>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+    <input id="paletteInput" type="text" placeholder="Jump to a section, open a link, copy my email…" autocomplete="off" spellcheck="false">
+    <ul id="paletteList"></ul>
+    <p class="mono palette-foot"><span>↑↓ navigate</span><span>↵ run</span><span>esc close</span></p>
+  </div>
+</div>
+
+<script src="js/sky.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
