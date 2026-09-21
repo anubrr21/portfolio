@@ -374,20 +374,29 @@
     rps_game: 'Rock-Paper-Scissors game.',
     'amazon.in': 'Amazon.in front-end clone.',
     'webpageclone-': 'Responsive webpage clone in HTML and CSS.',
+    portfolio: 'This portfolio website — plain HTML, CSS and JavaScript.',
     anubr21: 'Profile README.',
     'privacy-policy': 'Privacy policy page.'
   };
   var FALLBACK_REPOS = [
-    { name: 'ITantra', language: 'Kotlin', pushed_at: '2026-09-20T00:00:00Z', stargazers_count: 0 },
-    { name: 'aarogyasandesh', language: 'JavaScript', pushed_at: '2026-09-09T00:00:00Z', stargazers_count: 0 },
-    { name: 'weatherRoute', language: 'JavaScript', pushed_at: '2026-06-21T00:00:00Z', stargazers_count: 0 },
-    { name: 'neetcode-submissions', language: 'Java', pushed_at: '2026-06-05T00:00:00Z', stargazers_count: 0, description: 'My NeetCode.io problem submissions' },
-    { name: 'vidyaroute_fullstack', language: 'HTML', pushed_at: '2026-05-23T00:00:00Z', stargazers_count: 0 },
-    { name: 'Studybud', language: 'HTML', pushed_at: '2026-05-20T00:00:00Z', stargazers_count: 2 },
-    { name: 'blockchainvoting', language: 'HTML', pushed_at: '2026-04-04T00:00:00Z', stargazers_count: 0 },
-    { name: 'vidyaroute25', language: 'HTML', pushed_at: '2025-10-17T00:00:00Z', stargazers_count: 0 },
-    { name: 'wealthplus', language: 'HTML', pushed_at: '2025-07-09T00:00:00Z', stargazers_count: 1 },
-    { name: 'tictactoe', language: 'JavaScript', pushed_at: '2025-06-30T00:00:00Z', stargazers_count: 0 }
+    { name: 'portfolio', language: 'CSS', pushed_at: '2026-09-21T06:00:00Z', stargazers_count: 0 },
+    { name: 'ITantra', language: 'Kotlin', pushed_at: '2026-09-20T13:42:04Z', stargazers_count: 0 },
+    { name: 'aarogyasandesh', language: 'JavaScript', pushed_at: '2026-09-09T16:43:37Z', stargazers_count: 0 },
+    { name: 'anubr21', language: null, pushed_at: '2026-07-03T16:05:28Z', stargazers_count: 0 },
+    { name: 'weatherRoute', language: 'JavaScript', pushed_at: '2026-06-21T07:19:44Z', stargazers_count: 0 },
+    { name: 'neetcode-submissions', language: 'Java', pushed_at: '2026-06-05T16:01:36Z', stargazers_count: 0, description: 'My NeetCode.io problem submissions' },
+    { name: 'vidyaroute_fullstack', language: 'HTML', pushed_at: '2026-05-23T07:36:09Z', stargazers_count: 0 },
+    { name: 'Studybud', language: 'HTML', pushed_at: '2026-05-20T06:09:38Z', stargazers_count: 2 },
+    { name: 'blockchainvoting', language: 'HTML', pushed_at: '2026-04-04T04:57:54Z', stargazers_count: 0 },
+    { name: 'StudyBuddy', language: 'HTML', pushed_at: '2026-02-12T19:09:32Z', stargazers_count: 0 },
+    { name: 'vidyaroute2', language: 'HTML', pushed_at: '2025-10-18T09:09:59Z', stargazers_count: 0 },
+    { name: 'vidyaroute25', language: 'HTML', pushed_at: '2025-10-17T17:59:15Z', stargazers_count: 0 },
+    { name: 'privacy-policy', language: null, pushed_at: '2025-07-10T07:04:35Z', stargazers_count: 0 },
+    { name: 'wealthplus', language: 'HTML', pushed_at: '2025-07-09T07:16:33Z', stargazers_count: 1 },
+    { name: 'webpageclone-', language: 'HTML', pushed_at: '2025-07-09T06:49:39Z', stargazers_count: 0 },
+    { name: 'tictactoe', language: 'JavaScript', pushed_at: '2025-06-30T11:21:32Z', stargazers_count: 0 },
+    { name: 'rps_game', language: 'HTML', pushed_at: '2025-06-29T05:55:28Z', stargazers_count: 0 },
+    { name: 'amazon.in', language: 'HTML', pushed_at: '2025-06-27T07:38:52Z', stargazers_count: 0 }
   ];
 
   function ago(iso) {
@@ -400,12 +409,13 @@
   function github() {
     var grid = $('#ghGrid');
     if (!grid) return;
-    function render(repos, live) {
+    function render(repos, mode) {
+      var live = mode !== 'snapshot';
       var own = repos.filter(function (r) { return !r.fork; });
       own.sort(function (a, b) { return new Date(b.pushed_at) - new Date(a.pushed_at); });
       var stars = own.reduce(function (n, r) { return n + (r.stargazers_count || 0); }, 0);
       var summary = $('#ghSummary');
-      summary.textContent = own.length + ' public repositories · ' + stars + ' stars · latest push ' + (own[0] ? ago(own[0].pushed_at) : '—') + (live ? '' : ' · showing saved snapshot');
+      summary.textContent = own.length + ' public repositories · ' + stars + ' stars · latest push ' + (own[0] ? ago(own[0].pushed_at) : '—') + (mode === 'live' ? '' : mode === 'cached' ? ' · last synced copy' : ' · showing saved snapshot');
       $$('[data-repo-count]').forEach(function (el) {
         if (live) { el.dataset.count = own.length; if (el.dataset.done) el.textContent = own.length; }
       });
@@ -451,10 +461,27 @@
       var ar = own.filter(function (r) { return r.name === 'aarogyasandesh'; })[0];
       if (pushed && ar) pushed.textContent = 'last push ' + ago(ar.pushed_at);
     }
-    render(FALLBACK_REPOS, false);
-    fetch('https://api.github.com/users/' + GH_USER + '/repos?per_page=100&sort=pushed', { headers: { Accept: 'application/vnd.github+json' } })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (data) { if (Array.isArray(data) && data.length) render(data, true); })
+    var CACHE_KEY = 'ab-gh-repos';
+    function readCache() {
+      try {
+        var raw = localStorage.getItem(CACHE_KEY);
+        var parsed = raw ? JSON.parse(raw) : null;
+        return Array.isArray(parsed) && parsed.length ? parsed : null;
+      } catch (e) { return null; }
+    }
+    function writeCache(data) {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+    function getJSON(url) {
+      return fetch(url, { headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) { if (!Array.isArray(d) || !d.length) throw new Error('empty'); return d; });
+    }
+    var cached = readCache();
+    render(cached || FALLBACK_REPOS, cached ? 'cached' : 'snapshot');
+    getJSON('/api/repos')
+      .catch(function () { return getJSON('https://api.github.com/users/' + GH_USER + '/repos?per_page=100&sort=pushed'); })
+      .then(function (data) { writeCache(data); render(data, 'live'); })
       .catch(function () {});
   }
 
