@@ -86,7 +86,7 @@
   function roleSwap() {
     var host = $('#roleSwap');
     if (!host) return;
-    var roles = ['full-stack products', 'AI-powered apps', 'real-time systems', 'clean, fast interfaces', 'orbital simulators', 'tech for low bandwidth'];
+    var roles = ['full-stack products', 'AI-powered apps', 'real-time systems', 'clean, fast interfaces', 'orbital simulators', 'tech for low bandwidth', 'weather intelligence for India', 'hands-free computer control'];
     var i = 0;
     setInterval(function () {
       var cur = host.firstElementChild;
@@ -259,7 +259,7 @@
 
   var TECH = [
     { s: 'Ja', n: 'Java', c: 'lang', u: 'Core language for my DSA practice (NeetCode submissions) and object-oriented coursework.' },
-    { s: 'Py', n: 'Python', c: 'lang', u: 'Powers the Django backend of StudyBud and the ML tooling and benchmarks behind iTantra.' },
+    { s: 'Py', n: 'Python', c: 'lang', u: 'Django backend of StudyBud, the FastAPI server of WeatherGPT, the ML tooling behind iTantra, and the models in Hands Free Computer, FaceVision and the ANFIS × SHAP audit.' },
     { s: 'C', n: 'C', c: 'lang', u: 'Systems fundamentals and computer organization coursework at VIT-AP.' },
     { s: 'C+', n: 'C++', c: 'lang', u: 'Algorithms, data structures and problem solving.' },
     { s: 'Js', n: 'JavaScript', c: 'lang', u: 'The thread through almost everything: WeatherRoute, Aarogya Sandesh, VidyaRoute, and this site.' },
@@ -283,7 +283,7 @@
     { s: 'Pg', n: 'PostgreSQL', c: 'data', u: 'Production database for StudyBud.' },
     { s: 'Rd', n: 'Redis', c: 'data', u: 'Channel layer that fans out StudyBud WebSocket messages.' },
     { s: 'Fb', n: 'Firebase', c: 'data', u: 'Cloud messaging and push notifications for Aarogya Sandesh.' },
-    { s: 'Ge', n: 'Gemini API', c: 'ai', u: 'WISE, the voice-enabled travel chatbot in WeatherRoute; Vertex AI powers assistants in Aarogya Sandesh.' },
+    { s: 'Ge', n: 'Gemini API', c: 'ai', u: 'WISE, the voice-enabled travel chatbot in WeatherRoute; summaries in HackMail; part of the assistant chain in WeatherGPT; Vertex AI powers assistants in Aarogya Sandesh.' },
     { s: 'Ow', n: 'OpenWeather', c: 'ai', u: 'Live conditions, 5-day forecasts and air quality in WeatherRoute.' },
     { s: 'Mb', n: 'Mapbox', c: 'ai', u: 'Interactive maps and routing in WeatherRoute.' },
     { s: 'Vk', n: 'Vosk', c: 'ai', u: 'Offline speech recognition baseline for iTantra (English and Hindi).' },
@@ -301,7 +301,18 @@
     { s: 'Se', n: 'Software Eng.', c: 'cs', u: 'Modular design, component-based architecture, testing and debugging discipline.' },
     { s: 'Co', n: 'COA', c: 'cs', u: 'Computer organization and architecture.' },
     { s: 'St', n: 'Applied Stats', c: 'cs', u: 'Applied statistics coursework.' },
-    { s: 'Di', n: 'DIP', c: 'cs', u: 'Digital image processing, with MATLAB.' }
+    { s: 'Di', n: 'DIP', c: 'cs', u: 'Digital image processing, with MATLAB.' },
+    { s: 'Ts', n: 'TypeScript', c: 'lang', u: 'Typed React clients and Node servers in WeatherGPT and MannSaathi.' },
+    { s: 'Fa', n: 'FastAPI', c: 'back', u: 'Async Python server behind WeatherGPT and the live dashboard stream in FaceVision.' },
+    { s: 'Cp', n: 'Capacitor', c: 'front', u: 'Wraps the web apps as Android apps — Aarogya Sandesh, WeatherGPT and MannSaathi.' },
+    { s: 'Sl', n: 'SQLite', c: 'data', u: 'Embedded database for MannSaathi (node:sqlite) and the attendance log in FaceVision.' },
+    { s: 'Np', n: 'NumPy', c: 'ai', u: 'ANFIS written from scratch on NumPy for the interpretability audit; array maths in the vision and gesture projects.' },
+    { s: 'Sh', n: 'SHAP', c: 'ai', u: 'Independent Shapley-value explanations used to audit ANFIS rules, with exact TreeSHAP on LightGBM.' },
+    { s: 'Lg', n: 'LightGBM', c: 'ai', u: 'Strong gradient-boosting baseline for the ANFIS × SHAP audit across three diabetes datasets.' },
+    { s: 'Mp', n: 'MediaPipe', c: 'ai', u: 'Hand landmarks for Hands Free Computer and the 478-point face mesh in FaceVision.' },
+    { s: 'Cv', n: 'OpenCV', c: 'ai', u: 'Camera capture, image processing and face detection in Hands Free Computer and FaceVision.' },
+    { s: 'Sm', n: 'Streamlit', c: 'ai', u: 'Interactive dashboard that explains a real patient live in the ANFIS × SHAP audit.' },
+    { s: 'Ce', n: 'Chrome Ext.', c: 'tools', u: 'HackMail — a Manifest V3 extension using the Gmail API, OAuth 2.0 and notifications.' }
   ];
   var CATS = [
     { k: 'all', n: 'All' },
@@ -358,11 +369,13 @@
   }
 
   var LANG_COLORS = { JavaScript: '#f1e05a', HTML: '#e34c26', Kotlin: '#a97bff', Java: '#e76f00', CSS: '#7a5cff', Python: '#4b8bbe', Other: '#8b8f9c' };
-  var HIDDEN_REPOS = ['privacy-policy', 'vidyaroute2', 'StudyBuddy', 'anubr21', 'neetcode-submissions'];
+  var HIDDEN_REPOS = ['privacy-policy', 'vidyaroute2', 'StudyBuddy', 'anubr21', 'anubrr21', 'neetcode-submissions', 'annamaya'];
   var CURATED = {
     ITantra: 'Speech-to-text-over-radio Android app for SIH 2026 (ISRO PS 26173).',
     aarogyasandesh: 'Healthcare communication platform with staff, doctor, family and insurance portals.',
     weatherRoute: 'AI travel assistant: weather checkpoints, alternative routes and the WISE voice chatbot.',
+    weatherGPT: 'Weather assistant for India: official warnings, 13 languages by text or voice, keypad-phone access, trip planner and role workspaces.',
+    handsfreecomputerassistant: 'Hand-gesture mouse and voice assistant for Windows that runs on a webcam and a laptop CPU.',
     Studybud: 'Real-time study rooms and chat on Django Channels. Live on Render.',
     vidyaroute25: 'SIH 2025 education and career counselling platform — the first prototype.',
     vidyaroute2: 'VidyaRoute — second build of the SIH 2025 platform.',
@@ -379,10 +392,13 @@
     'privacy-policy': 'Privacy policy page.'
   };
   var FALLBACK_REPOS = [
-    { name: 'portfolio', language: 'CSS', pushed_at: '2026-09-21T06:00:00Z', stargazers_count: 0 },
-    { name: 'ITantra', language: 'Kotlin', pushed_at: '2026-09-20T13:42:04Z', stargazers_count: 0 },
-    { name: 'aarogyasandesh', language: 'JavaScript', pushed_at: '2026-09-09T16:43:37Z', stargazers_count: 0 },
-    { name: 'anubr21', language: null, pushed_at: '2026-07-03T16:05:28Z', stargazers_count: 0 },
+    { name: 'anubrr21', language: 'Python', pushed_at: '2026-10-24T05:53:09Z', stargazers_count: 0 },
+    { name: 'handsfreecomputerassistant', language: 'Python', pushed_at: '2026-10-17T12:56:02Z', stargazers_count: 0 },
+    { name: 'aarogyasandesh', language: 'JavaScript', pushed_at: '2026-10-16T04:13:11Z', stargazers_count: 0 },
+    { name: 'annamaya', language: 'JavaScript', pushed_at: '2026-10-14T09:55:28Z', stargazers_count: 0 },
+    { name: 'weatherGPT', language: 'Python', pushed_at: '2026-10-04T17:44:56Z', stargazers_count: 0 },
+    { name: 'ITantra', language: 'Kotlin', pushed_at: '2026-09-22T06:02:44Z', stargazers_count: 0 },
+    { name: 'portfolio', language: 'CSS', pushed_at: '2026-09-21T06:29:14Z', stargazers_count: 0 },
     { name: 'weatherRoute', language: 'JavaScript', pushed_at: '2026-06-21T07:19:44Z', stargazers_count: 0 },
     { name: 'neetcode-submissions', language: 'Java', pushed_at: '2026-06-05T16:01:36Z', stargazers_count: 0, description: 'My NeetCode.io problem submissions' },
     { name: 'vidyaroute_fullstack', language: 'HTML', pushed_at: '2026-05-23T07:36:09Z', stargazers_count: 0 },
@@ -485,6 +501,66 @@
       .catch(function () {});
   }
 
+  function deck() {
+    var list = $('#deckList');
+    if (!list) return;
+    var tabs = $$('.deck-tab', list);
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var wrap = $('#deck');
+    var DUR = 11000;
+    var timer = null, idx = 0, userTouched = false, visible = false, hovering = false;
+
+    function stopTimer() {
+      clearTimeout(timer);
+      tabs.forEach(function (t) { t.classList.remove('timing'); });
+    }
+    function startTimer() {
+      stopTimer();
+      if (reduceMotion || userTouched || !visible || hovering || document.hidden) return;
+      var t = tabs[idx];
+      void t.offsetWidth;
+      t.style.setProperty('--dur', DUR + 'ms');
+      t.classList.add('timing');
+      timer = setTimeout(function () { show(idx + 1, false, false); }, DUR);
+    }
+    function show(i, user, focus) {
+      idx = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, k) {
+        var on = k === idx;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[k].hidden = !on;
+      });
+      if (user) userTouched = true;
+      if (focus) tabs[idx].focus();
+      if (tabs[idx].scrollIntoView && window.innerWidth <= 1180) tabs[idx].scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+      startTimer();
+    }
+
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { show(k, true, false); });
+    });
+    list.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); show(idx + 1, true, true); }
+      else if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); show(idx - 1, true, true); }
+      else if (k === 'Home') { e.preventDefault(); show(0, true, true); }
+      else if (k === 'End') { e.preventDefault(); show(tabs.length - 1, true, true); }
+    });
+    wrap.addEventListener('pointerenter', function () { hovering = true; stopTimer(); });
+    wrap.addEventListener('pointerleave', function () { hovering = false; startTimer(); });
+    wrap.addEventListener('focusin', function () { hovering = true; stopTimer(); });
+    wrap.addEventListener('focusout', function () { hovering = false; startTimer(); });
+    document.addEventListener('visibilitychange', startTimer);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        startTimer();
+      }, { threshold: 0.35 }).observe(wrap);
+    }
+    show(0, false, false);
+  }
+
   function contact() {
     $$('[data-copy]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -584,14 +660,17 @@
       { t: 'Go to Home', h: 'top', a: go('top') },
       { t: 'Go to Who', h: '01', a: go('about') },
       { t: 'Go to Missions', h: '02', a: go('missions') },
-      { t: 'Go to Stack', h: '03', a: go('stack') },
-      { t: 'Go to Trajectory', h: '04', a: go('journey') },
-      { t: 'Go to Signal log (GitHub)', h: '05', a: go('github') },
-      { t: 'Go to Contact', h: '06', a: go('contact') },
+      { t: 'Go to The Lab (October builds)', h: '03', a: go('lab') },
+      { t: 'Go to Stack', h: '04', a: go('stack') },
+      { t: 'Go to Trajectory', h: '05', a: go('journey') },
+      { t: 'Go to Signal log (GitHub)', h: '06', a: go('github') },
+      { t: 'Go to Contact', h: '07', a: go('contact') },
       { t: 'Open WeatherRoute repo', h: 'github', a: open('https://github.com/anubrr21/weatherRoute') },
       { t: 'Open StudyBud live demo', h: 'render', a: open('https://studybud-kxsv.onrender.com') },
       { t: 'Open Aarogya Sandesh repo', h: 'github', a: open('https://github.com/anubrr21/aarogyasandesh') },
       { t: 'Open iTantra repo', h: 'github', a: open('https://github.com/anubrr21/ITantra') },
+      { t: 'Open WeatherGPT repo', h: 'github', a: open('https://github.com/anubrr21/weatherGPT') },
+      { t: 'Open Hands Free Computer repo', h: 'github', a: open('https://github.com/anubrr21/handsfreecomputerassistant') },
       { t: 'Download resume (PDF)', h: 'pdf', a: function () { var a = document.createElement('a'); a.href = 'assets/ANUBRATA_BHATTACHARYYA_Resume.pdf'; a.download = ''; document.body.appendChild(a); a.click(); a.remove(); } },
       { t: 'Copy email address', h: EMAIL, a: function () { Promise.resolve(copyText(EMAIL)).then(function () { toast('Email copied to clipboard'); }); } },
       { t: 'Send an email', h: 'mailto', a: function () { window.location.href = 'mailto:' + EMAIL; } },
@@ -654,6 +733,7 @@
     magnetic();
     cursor();
     periodic();
+    deck();
     github();
     contact();
     palette();
