@@ -93,25 +93,6 @@ window.AB_PROJECTS = [
     shots: [['overview', 'Overview'], ['pricing', 'Pricing'], ['costs', 'Cost sheet'], ['plant', 'Plant and stock'], ['statements', 'Statements'], ['risk', 'Risk'], ['light', 'Light mode']]
   },
   {
-    id: 'interactup', name: 'You’re on', tag: 'A website that puts you on stage', year: 'Dec 2026', color: '#ff6a3d',
-    cats: ['web'],
-    live: 'https://anubrr21.github.io/interactup-youre-on/',
-    repo: [['Source', 'https://github.com/anubrr21/interactup-youre-on']],
-    blurb: 'A redesign concept for InteractUp, a community that helps people beat stage fear. The home page is a theatre with 6,000 people watching you and reacting to your voice.',
-    points: [
-      'Exactly 6,000 instanced people across the stalls and two balconies',
-      'Take the mic: three speaking rounds, scoring, synthesised applause and a voice poster',
-      'Nine rooms with a floor plan and an usher you can type or speak to',
-      'Audio is measured in the browser and never uploaded by the site',
-      'Works by keyboard, without a microphone, without WebGL and with reduced motion'
-    ],
-    stats: [['6,000', 'in the audience'], ['9', 'rooms'], ['3', 'mic rounds']],
-    stack: ['three.js', 'Web Audio API', 'Vite', 'JavaScript'],
-    note: 'Made for the InteractUp Nexus National Hackathon. Event posters and photos belong to InteractUp.',
-    videos: [['demo', 'Walking through']],
-    shots: [['stage', 'The stage'], ['season', 'This season'], ['courses', 'Courses'], ['floorplan', 'Floor plan'], ['closing', 'Closing']]
-  },
-  {
     id: 'vyanza', name: 'Vyanza', tag: 'Which food app is cheapest right now?', year: 'Nov 2026', color: '#ff8fa3',
     cats: ['mobile', 'ai'],
     repo: [['Source', 'https://github.com/anubrr21/Vyanza']],

@@ -314,12 +314,11 @@
     { s: 'Sm', n: 'Streamlit', c: 'ai', u: 'Interactive dashboard that explains a real patient live in the ANFIS × SHAP audit.' },
     { s: 'Ce', n: 'Chrome Ext.', c: 'tools', u: 'HackMail — a Manifest V3 extension using the Gmail API, OAuth 2.0 and notifications.' },
     { s: 'Nx', n: 'Next.js', c: 'front', u: 'The NAADI web app, with its living map of Hyderabad.' },
-    { s: '3j', n: 'three.js', c: 'front', u: 'The 6,000-person theatre in You’re on and the Vyomira interface.' },
+    { s: '3j', n: 'three.js', c: 'front', u: 'The 3D interface of Vyomira.' },
     { s: 'Wg', n: 'WebGPU', c: 'front', u: 'Runs the slime-mould simulation in NAADI, with a WebGL2 fallback.' },
     { s: 'Pw', n: 'PWA', c: 'front', u: 'Installable, offline-friendly apps: StudyBud, WeatherGPT and Reametric.' },
     { s: 'Pt', n: 'PyTorch', c: 'ai', u: 'Training the Vyomira transformer written from scratch.' },
     { s: 'Ga', n: 'Genetic Algos', c: 'ai', u: 'Vyanza evolves its similarity model and discount rules.' },
-    { s: 'Wa', n: 'Web Audio', c: 'front', u: 'Mic scoring and synthesised applause in You’re on.' },
     { s: 'Gs', n: 'PostGIS', c: 'data', u: 'Spatial database for NAADI’s roads, rail and population cells.' },
     { s: 'Dk', n: 'Docker', c: 'tools', u: 'Runs the NAADI services together.' }
   ];
@@ -378,7 +377,7 @@
   }
 
   var LANG_COLORS = { JavaScript: '#f1e05a', HTML: '#e34c26', Kotlin: '#a97bff', Java: '#e76f00', CSS: '#7a5cff', Python: '#4b8bbe', Other: '#8b8f9c' };
-  var HIDDEN_REPOS = ['privacy-policy', 'vidyaroute2', 'StudyBuddy', 'anubr21', 'anubrr21', 'neetcode-submissions', 'annamaya'];
+  var HIDDEN_REPOS = ['privacy-policy', 'vidyaroute2', 'StudyBuddy', 'anubr21', 'anubrr21', 'neetcode-submissions', 'annamaya', 'interactup-youre-on'];
   var CURATED = {
     ITantra: 'Speech-to-text-over-radio Android app for SIH 2026 (ISRO PS 26173).',
     aarogyasandesh: 'Healthcare communication platform with staff, doctor, family and insurance portals.',
@@ -388,7 +387,6 @@
     Studybud: 'A study platform with animated study places, focus tools and real-time chat on Django Channels. Live on Vercel.',
     Naadi: 'Slime-mould maths to grow and stress-test India’s transport networks on real data.',
     Vyanza: 'Android app that estimates which food delivery app is cheapest, learned from your own bills.',
-    'interactup-youre-on': 'A redesign concept that puts you on stage in front of 6,000 people.',
     ANFIS_SHAP_auditability: 'Are ANFIS fuzzy rules really interpretable? An audit against SHAP and LIME.',
     webtech_lab: 'Web technology lab coursework.',
     vidyaroute25: 'SIH 2025 education and career counselling platform — the first prototype.',
@@ -687,7 +685,6 @@
       { t: 'Open StudyBud live', h: 'vercel', a: open('https://studybuddy-theta-seven.vercel.app') },
       { t: 'Open WeatherGPT live', h: 'vercel', a: open('https://weathergpt-alpha-blue.vercel.app') },
       { t: 'Open Reametric live', h: 'vercel', a: open('https://reametric.vercel.app') },
-      { t: 'Open You’re on (live)', h: 'pages', a: open('https://anubrr21.github.io/interactup-youre-on/') },
       { t: 'Open Aarogya Sandesh live', h: 'vercel', a: open('https://aarogyasandesh-olg9.vercel.app') },
       { t: 'Open NAADI repo', h: 'github', a: open('https://github.com/anubrr21/Naadi') },
       { t: 'Open Vyanza repo', h: 'github', a: open('https://github.com/anubrr21/Vyanza') },
