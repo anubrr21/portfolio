@@ -86,7 +86,7 @@
   function roleSwap() {
     var host = $('#roleSwap');
     if (!host) return;
-    var roles = ['full-stack products', 'AI-powered apps', 'real-time systems', 'clean, fast interfaces', 'orbital simulators', 'tech for low bandwidth', 'weather intelligence for India', 'hands-free computer control'];
+    var roles = ['full-stack products', 'AI-powered apps', 'real-time systems', 'clean, fast interfaces', 'orbital simulators', 'tech for low bandwidth', 'weather intelligence for India', 'hands-free computer control', 'language models from scratch', 'slime-mould networks'];
     var i = 0;
     setInterval(function () {
       var cur = host.firstElementChild;
@@ -259,7 +259,7 @@
 
   var TECH = [
     { s: 'Ja', n: 'Java', c: 'lang', u: 'Core language for my DSA practice (NeetCode submissions) and object-oriented coursework.' },
-    { s: 'Py', n: 'Python', c: 'lang', u: 'Django backend of StudyBud, the FastAPI server of WeatherGPT, the ML tooling behind iTantra, and the models in Hands Free Computer, FaceVision and the ANFIS × SHAP audit.' },
+    { s: 'Py', n: 'Python', c: 'lang', u: 'Django backend of StudyBud, the FastAPI servers of WeatherGPT and NAADI, the Vyomira language model, the ML tooling behind iTantra, and the models in Hands Free Computer, FaceVision and the ANFIS × SHAP audit.' },
     { s: 'C', n: 'C', c: 'lang', u: 'Systems fundamentals and computer organization coursework at VIT-AP.' },
     { s: 'C+', n: 'C++', c: 'lang', u: 'Algorithms, data structures and problem solving.' },
     { s: 'Js', n: 'JavaScript', c: 'lang', u: 'The thread through almost everything: WeatherRoute, Aarogya Sandesh, VidyaRoute, and this site.' },
@@ -312,7 +312,16 @@
     { s: 'Mp', n: 'MediaPipe', c: 'ai', u: 'Hand landmarks for Hands Free Computer and the 478-point face mesh in FaceVision.' },
     { s: 'Cv', n: 'OpenCV', c: 'ai', u: 'Camera capture, image processing and face detection in Hands Free Computer and FaceVision.' },
     { s: 'Sm', n: 'Streamlit', c: 'ai', u: 'Interactive dashboard that explains a real patient live in the ANFIS × SHAP audit.' },
-    { s: 'Ce', n: 'Chrome Ext.', c: 'tools', u: 'HackMail — a Manifest V3 extension using the Gmail API, OAuth 2.0 and notifications.' }
+    { s: 'Ce', n: 'Chrome Ext.', c: 'tools', u: 'HackMail — a Manifest V3 extension using the Gmail API, OAuth 2.0 and notifications.' },
+    { s: 'Nx', n: 'Next.js', c: 'front', u: 'The NAADI web app, with its living map of Hyderabad.' },
+    { s: '3j', n: 'three.js', c: 'front', u: 'The 6,000-person theatre in You’re on and the Vyomira interface.' },
+    { s: 'Wg', n: 'WebGPU', c: 'front', u: 'Runs the slime-mould simulation in NAADI, with a WebGL2 fallback.' },
+    { s: 'Pw', n: 'PWA', c: 'front', u: 'Installable, offline-friendly apps: StudyBud, WeatherGPT and Reametric.' },
+    { s: 'Pt', n: 'PyTorch', c: 'ai', u: 'Training the Vyomira transformer written from scratch.' },
+    { s: 'Ga', n: 'Genetic Algos', c: 'ai', u: 'Vyanza evolves its similarity model and discount rules.' },
+    { s: 'Wa', n: 'Web Audio', c: 'front', u: 'Mic scoring and synthesised applause in You’re on.' },
+    { s: 'Gs', n: 'PostGIS', c: 'data', u: 'Spatial database for NAADI’s roads, rail and population cells.' },
+    { s: 'Dk', n: 'Docker', c: 'tools', u: 'Runs the NAADI services together.' }
   ];
   var CATS = [
     { k: 'all', n: 'All' },
@@ -376,7 +385,12 @@
     weatherRoute: 'AI travel assistant: weather checkpoints, alternative routes and the WISE voice chatbot.',
     weatherGPT: 'Weather assistant for India: official warnings, 13 languages by text or voice, keypad-phone access, trip planner and role workspaces.',
     handsfreecomputerassistant: 'Hand-gesture mouse and voice assistant for Windows that runs on a webcam and a laptop CPU.',
-    Studybud: 'Real-time study rooms and chat on Django Channels. Live on Render.',
+    Studybud: 'A study platform with animated study places, focus tools and real-time chat on Django Channels. Live on Vercel.',
+    Naadi: 'Slime-mould maths to grow and stress-test India’s transport networks on real data.',
+    Vyanza: 'Android app that estimates which food delivery app is cheapest, learned from your own bills.',
+    'interactup-youre-on': 'A redesign concept that puts you on stage in front of 6,000 people.',
+    ANFIS_SHAP_auditability: 'Are ANFIS fuzzy rules really interpretable? An audit against SHAP and LIME.',
+    webtech_lab: 'Web technology lab coursework.',
     vidyaroute25: 'SIH 2025 education and career counselling platform — the first prototype.',
     vidyaroute2: 'VidyaRoute — second build of the SIH 2025 platform.',
     vidyaroute_fullstack: 'VidyaRoute rebuilt as a full-stack app with separate frontend and backend.',
@@ -392,22 +406,22 @@
     'privacy-policy': 'Privacy policy page.'
   };
   var FALLBACK_REPOS = [
-    { name: 'anubrr21', language: 'Python', pushed_at: '2026-10-24T05:53:09Z', stargazers_count: 0 },
+    { name: 'weatherGPT', language: 'Python', pushed_at: '2026-12-25T14:44:14Z', stargazers_count: 0 },
+    { name: 'anubrr21', language: 'Python', pushed_at: '2026-12-25T07:39:48Z', stargazers_count: 0 },
+    { name: 'Studybud', language: 'Python', pushed_at: '2026-12-24T15:15:25Z', stargazers_count: 2 },
+    { name: 'interactup-youre-on', language: 'JavaScript', pushed_at: '2026-12-23T13:34:57Z', stargazers_count: 0 },
+    { name: 'Naadi', language: 'Python', pushed_at: '2026-12-21T06:50:06Z', stargazers_count: 0 },
+    { name: 'webtech_lab', language: 'HTML', pushed_at: '2026-12-15T17:34:06Z', stargazers_count: 0 },
+    { name: 'Vyanza', language: 'JavaScript', pushed_at: '2026-11-28T21:29:43Z', stargazers_count: 0 },
+    { name: 'ANFIS_SHAP_auditability', language: 'Python', pushed_at: '2026-11-06T22:04:05Z', stargazers_count: 0 },
+    { name: 'portfolio', language: 'HTML', pushed_at: '2026-10-24T22:20:16Z', stargazers_count: 0 },
     { name: 'handsfreecomputerassistant', language: 'Python', pushed_at: '2026-10-17T12:56:02Z', stargazers_count: 0 },
     { name: 'aarogyasandesh', language: 'JavaScript', pushed_at: '2026-10-16T04:13:11Z', stargazers_count: 0 },
-    { name: 'annamaya', language: 'JavaScript', pushed_at: '2026-10-14T09:55:28Z', stargazers_count: 0 },
-    { name: 'weatherGPT', language: 'Python', pushed_at: '2026-10-04T17:44:56Z', stargazers_count: 0 },
     { name: 'ITantra', language: 'Kotlin', pushed_at: '2026-09-22T06:02:44Z', stargazers_count: 0 },
-    { name: 'portfolio', language: 'CSS', pushed_at: '2026-09-21T06:29:14Z', stargazers_count: 0 },
     { name: 'weatherRoute', language: 'JavaScript', pushed_at: '2026-06-21T07:19:44Z', stargazers_count: 0 },
-    { name: 'neetcode-submissions', language: 'Java', pushed_at: '2026-06-05T16:01:36Z', stargazers_count: 0, description: 'My NeetCode.io problem submissions' },
     { name: 'vidyaroute_fullstack', language: 'HTML', pushed_at: '2026-05-23T07:36:09Z', stargazers_count: 0 },
-    { name: 'Studybud', language: 'HTML', pushed_at: '2026-05-20T06:09:38Z', stargazers_count: 2 },
     { name: 'blockchainvoting', language: 'HTML', pushed_at: '2026-04-04T04:57:54Z', stargazers_count: 0 },
-    { name: 'StudyBuddy', language: 'HTML', pushed_at: '2026-02-12T19:09:32Z', stargazers_count: 0 },
-    { name: 'vidyaroute2', language: 'HTML', pushed_at: '2025-10-18T09:09:59Z', stargazers_count: 0 },
     { name: 'vidyaroute25', language: 'HTML', pushed_at: '2025-10-17T17:59:15Z', stargazers_count: 0 },
-    { name: 'privacy-policy', language: null, pushed_at: '2025-07-10T07:04:35Z', stargazers_count: 0 },
     { name: 'wealthplus', language: 'HTML', pushed_at: '2025-07-09T07:16:33Z', stargazers_count: 1 },
     { name: 'webpageclone-', language: 'HTML', pushed_at: '2025-07-09T06:49:39Z', stargazers_count: 0 },
     { name: 'tictactoe', language: 'JavaScript', pushed_at: '2025-06-30T11:21:32Z', stargazers_count: 0 },
@@ -533,7 +547,10 @@
       });
       if (user) userTouched = true;
       if (focus) tabs[idx].focus();
-      if (tabs[idx].scrollIntoView && window.innerWidth <= 1180) tabs[idx].scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (list.scrollTo && window.innerWidth <= 1180) {
+        var lr = list.getBoundingClientRect(), tr = tabs[idx].getBoundingClientRect();
+        list.scrollTo({ left: list.scrollLeft + (tr.left - lr.left) - (lr.width - tr.width) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
       startTimer();
     }
 
@@ -659,14 +676,21 @@
     var items = [
       { t: 'Go to Home', h: 'top', a: go('top') },
       { t: 'Go to Who', h: '01', a: go('about') },
-      { t: 'Go to Missions', h: '02', a: go('missions') },
-      { t: 'Go to The Lab (October builds)', h: '03', a: go('lab') },
-      { t: 'Go to Stack', h: '04', a: go('stack') },
-      { t: 'Go to Trajectory', h: '05', a: go('journey') },
-      { t: 'Go to Signal log (GitHub)', h: '06', a: go('github') },
-      { t: 'Go to Contact', h: '07', a: go('contact') },
+      { t: 'Go to Showreel', h: '02', a: go('reel') },
+      { t: 'Go to Missions', h: '03', a: go('missions') },
+      { t: 'Go to The Lab (October builds)', h: '04', a: go('lab') },
+      { t: 'Go to Stack', h: '05', a: go('stack') },
+      { t: 'Go to Trajectory', h: '06', a: go('journey') },
+      { t: 'Go to Signal log (GitHub)', h: '07', a: go('github') },
+      { t: 'Go to Contact', h: '08', a: go('contact') },
       { t: 'Open WeatherRoute repo', h: 'github', a: open('https://github.com/anubrr21/weatherRoute') },
-      { t: 'Open StudyBud live demo', h: 'render', a: open('https://studybud-kxsv.onrender.com') },
+      { t: 'Open StudyBud live', h: 'vercel', a: open('https://studybuddy-theta-seven.vercel.app') },
+      { t: 'Open WeatherGPT live', h: 'vercel', a: open('https://weathergpt-alpha-blue.vercel.app') },
+      { t: 'Open Reametric live', h: 'vercel', a: open('https://reametric.vercel.app') },
+      { t: 'Open You’re on (live)', h: 'pages', a: open('https://anubrr21.github.io/interactup-youre-on/') },
+      { t: 'Open Aarogya Sandesh live', h: 'vercel', a: open('https://aarogyasandesh-olg9.vercel.app') },
+      { t: 'Open NAADI repo', h: 'github', a: open('https://github.com/anubrr21/Naadi') },
+      { t: 'Open Vyanza repo', h: 'github', a: open('https://github.com/anubrr21/Vyanza') },
       { t: 'Open Aarogya Sandesh repo', h: 'github', a: open('https://github.com/anubrr21/aarogyasandesh') },
       { t: 'Open iTantra repo', h: 'github', a: open('https://github.com/anubrr21/ITantra') },
       { t: 'Open WeatherGPT repo', h: 'github', a: open('https://github.com/anubrr21/weatherGPT') },
@@ -678,6 +702,9 @@
       { t: 'Open LinkedIn', h: 'linkedin', a: open('https://www.linkedin.com/in/anubrata-bhattacharyya-457291263/') },
       { t: 'Open GitHub profile', h: '@anubrr21', a: open('https://github.com/anubrr21') }
     ];
+    (window.AB_PROJECTS || []).forEach(function (p) {
+      items.push({ t: 'Watch ' + p.name, h: 'reel', a: function () { window.AB_REEL.open(p.id); } });
+    });
     var sel = 0, shown = items;
     function render() {
       list.innerHTML = '';
